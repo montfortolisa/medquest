@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedQuest MCQ Prep</title>
+  <meta name="theme-color" content="#020617" />
+  <meta name="description" content="Next-Gen Medical MCQ Training & Clinical Scenarios" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            brand: {
+              400: '#7695f8',
+              500: '#3b67f5',
+              600: '#355ddd',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #020617;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid #1e293b;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    }
+    .glass-card-hover {
+      transition: all 0.35s ease;
+    }
+    .glass-card-hover:hover {
+      background: #0f172a;
+      border-color: rgba(59, 103, 245, 0.35);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .inner-glow {
+      position: relative;
+    }
+    .inner-glow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #ffffff 55%, rgba(255, 255, 255, 0.45) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .atmospheric-blur {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(120px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 selection:bg-brand-500/30 relative overflow-x-hidden flex flex-col">
+  <div class="atmospheric-blur -top-24 -left-24 w-96 h-96 bg-brand-500"></div>
+  <div class="atmospheric-blur -bottom-24 -right-24 w-96 h-96 bg-indigo-500"></div>
+
+  <nav class="relative z-50 border-b border-slate-800 bg-slate-900/50 backdrop-blur-2xl sticky top-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="flex justify-between h-20 items-center">
+        <button id="nav-home" class="flex items-center gap-4 text-left group">
+          <div class="w-10 h-10 bg-brand-500 rounded-xl flex items-center justify-center font-bold text-white shadow-lg shadow-brand-500/20">M</div>
+          <div class="flex flex-col">
+            <span class="text-xl font-bold tracking-tight text-slate-100 leading-none">MedQuest</span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-400 leading-none mt-1">Clinical Intel</span>
+          </div>
+        </button>
+        <div class="flex items-center gap-2 sm:gap-4">
+          <button id="nav-courses" class="px-3 sm:px-4 py-2 rounded-xl text-[10px] sm:text-xs font-bold uppercase tracking-widest transition-all"></button>
+          <button id="nav-stats" class="px-3 sm:px-4 py-2 rounded-xl text-[10px] sm:text-xs font-bold uppercase tracking-widest transition-all"></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="app" class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-10"></main>
+
+  <footer class="relative z-10 border-t border-slate-800 bg-slate-950/30 py-12 mt-16">
+    <div class="max-w-7xl mx-auto px-4 text-center space-y-6">
+      <div class="max-w-2xl mx-auto space-y-2">
+        <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest">App Developer &amp; Content Architect:</p>
+        <p class="text-slate-300 text-sm font-medium leading-relaxed">
+          Dr. Olisa Montfort Uche, <span class="text-xs text-slate-400 uppercase tracking-wider">MBBS, FMCPSYCH</span><br />
+          MSc Physiology (in view)<br />
+          <span class="text-brand-400/80">Consultant Neuro-Psychiatrist &amp; Senior Lecturer</span>
+        </p>
+      </div>
+      <div class="pt-6 border-t border-slate-800 w-full max-w-xs mx-auto flex flex-col items-center gap-2">
+        <p class="text-slate-600 text-[10px] font-bold uppercase tracking-widest">Copyright &copy; 2026</p>
+        <p class="text-slate-700 text-[8px] font-bold uppercase tracking-[0.3em]">All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const COURSES = {
+      Preclinical: {
+        Anatomy: {
+          "Gross Anatomy": [
+            "General Anatomy: Terminology & Tissues", "Head & Neck: Osteology & Arthrology",
+            "Head & Neck: Neurovasculature & Lymphatics", "Head & Neck: Pharynx, Larynx & Oral Cavity",
+            "Head & Neck: Eye, Ear & Nose", "Thorax: Thoracic Wall & Diaphragm",
+            "Thorax: Heart & Great Vessels", "Thorax: Lungs, Pleura & Mediastinum",
+            "Abdomen: Anterior Abdominal Wall & Inguinal Canal", "Abdomen: Peritoneum & Mesentery",
+            "Abdomen: Stomach, Spleen & Pancreas", "Abdomen: Liver, Gallbladder & Biliary Tree",
+            "Abdomen: Small & Large Intestines", "Abdomen: Kidneys, Ureters & Suprarenal Glands",
+            "Pelvis: Bony Pelvis & Floor", "Pelvis: Male & Female Reproductive Organs",
+            "Pelvis: Rectum & Anal Canal", "Upper Limb: Pectoral Region & Axilla",
+            "Upper Limb: Brachial Plexus & Arm", "Upper Limb: Forearm & Hand",
+            "Upper Limb: Joints & Clinical Anatomy", "Lower Limb: Gluteal Region & Thigh",
+            "Lower Limb: Popliteal Fossa & Leg", "Lower Limb: Foot & Ankle",
+            "Lower Limb: Joints & Gait Analysis"
+          ],
+          "Histology": [
+            "General: Epithelium & Glandular Tissue", "General: Connective Tissue & Cartilage",
+            "General: Bone & Ossification", "General: Muscle Tissue (Skeletal, Cardiac, Smooth)",
+            "General: Nervous Tissue & Synapses", "Systemic: Cardiovascular & Lymphatic Systems",
+            "Systemic: Respiratory System", "Systemic: Gastrointestinal Tract & Associated Glands",
+            "Systemic: Urinary System", "Systemic: Male & Female Reproductive Systems",
+            "Systemic: Endocrine System", "Systemic: Integumentary System (Skin)",
+            "Systemic: Special Senses (Eye & Ear)"
+          ],
+          "Embryology": [
+            "General: Gametogenesis & Menstrual Cycle", "General: Fertilization, Cleavage & Implantation",
+            "General: Bilaminar & Trilaminar Germ Discs", "General: Neurulation & Organogenesis",
+            "General: Fetal Period & Placenta", "Systemic: Skeletal & Muscular Development",
+            "Systemic: Cardiovascular Development & Fetal Circulation", "Systemic: Respiratory System Development",
+            "Systemic: Gastrointestinal & Body Cavity Development", "Systemic: Urogenital System Development",
+            "Systemic: Nervous System & Special Senses Development", "Systemic: Pharyngeal Apparatus & Face Development"
+          ],
+          "Neuroanatomy": [
+            "Introduction: Organization of Nervous System", "Meninges & Cerebrospinal Fluid",
+            "Blood Supply of the Brain & Spinal Cord", "Spinal Cord: Internal Structure & Tracts",
+            "Brainstem: Medulla, Pons & Midbrain", "Cranial Nerves: Nuclei & Pathways",
+            "Cerebellum: Structure & Connections", "Diencephalon: Thalamus & Hypothalamus",
+            "Cerebrum: Cerebral Cortex & White Matter", "Basal Ganglia & Limbic System",
+            "Visual, Auditory & Vestibular Pathways", "Autonomic Nervous System: Central Control"
+          ]
+        },
+        Physiology: {
+          "General Physiology": [
+            "Cell Structure & Organelle Function", "Transport Across Cell Membranes",
+            "Membrane Potentials & Action Potentials", "Homeostasis: Control Systems & Feedback",
+            "Body Fluid Compartments & Edema"
+          ],
+          "Blood & Immunity": [
+            "Composition of Plasma & RBCs", "Hemoglobin & Iron Metabolism",
+            "WBCs: Types & Functions", "Hemostasis & Blood Coagulation",
+            "Blood Groups & Transfusion Reactions", "Innate & Adaptive Immunity Overview"
+          ],
+          "Nerve & Muscle": [
+            "Physiology of Nerve Fibers", "Neuromuscular Junction & Transmission",
+            "Skeletal Muscle Contraction Mechanics", "Smooth & Cardiac Muscle Physiology",
+            "Electromyography & Muscle Fatigue"
+          ],
+          "Cardiovascular": [
+            "Functional Anatomy of the Heart", "Cardiac Muscle & Electrical Properties",
+            "Electrocardiogram (ECG) Interpretation", "Cardiac Cycle: Pressure-Volume Changes",
+            "Cardiac Output & Venous Return", "Hemodynamics: Flow, Pressure & Resistance",
+            "Microcirculation & Lymphatic System", "Regulation of Arterial Blood Pressure",
+            "Special Circulations (Coronary, Cerebral, Splanchnic)", "Heart Failure & Circulatory Shock"
+          ],
+          "Respiratory": [
+            "Functional Anatomy & Mechanics of Breathing", "Pulmonary Ventilation & Dead Space",
+            "Alveolar Ventilation & Perfusion", "Gas Exchange: Diffusion & Partial Pressures",
+            "Transport of Oxygen & Carbon Dioxide", "Regulation of Respiration: Neural & Chemical",
+            "Pulmonary Function Tests (Spirometry)", "Hypoxia, Cyanosis & Dyspnea",
+            "Physiology of High Altitude & Deep Sea"
+          ],
+          "Renal": [
+            "Functional Anatomy of the Nephron", "Glomerular Filtration & Autoregulation",
+            "Tubular Reabsorption & Secretion", "Countercurrent Mechanism & Urine Concentration",
+            "Renal Handling of Electrolytes", "Micturition Reflex & Bladder Control",
+            "Acid-Base Balance: Renal Mechanisms", "Renal Function Tests & Dialysis Principles"
+          ],
+          "Gastrointestinal": [
+            "Enteric Nervous System & GI Motility", "Salivary, Gastric & Pancreatic Secretions",
+            "Bile Secretion & Gallbladder Function", "Digestion & Absorption of Macronutrients",
+            "Liver Functions & Bilirubin Metabolism", "GI Hormones & Regulation of Hunger"
+          ],
+          "Endocrine": [
+            "General Principles of Hormone Action", "Hypothalamus-Pituitary Axis",
+            "Thyroid Gland: Synthesis & Metabolism", "Calcium Homeostasis: PTH, Calcitonin, Vit D",
+            "Adrenal Cortex: Cortisol & Aldosterone", "Adrenal Medulla: Catecholamines",
+            "Endocrine Pancreas: Insulin & Glucagon", "Pineal Gland & Local Hormones"
+          ],
+          "Reproductive": [
+            "Male Reproductive Physiology & Spermatogenesis", "Female Reproductive Physiology & Menstrual Cycle",
+            "Pregnancy, Parturition & Lactation", "Physiology of Puberty & Menopause",
+            "Contraception Principles"
+          ],
+          "Central Nervous System": [
+            "Sensory Receptors & Somatic Sensations", "Pain Physiology & Analgesia Systems",
+            "Motor Functions of Spinal Cord & Brainstem", "Cerebellum & Basal Ganglia in Motor Control",
+            "Cerebral Cortex: Higher Intellectual Functions", "Limbic System & Hypothalamic Control",
+            "Sleep, Wakefulness & EEG Patterns", "Autonomic Nervous System Functions",
+            "Special Senses: Vision, Hearing, Taste, Smell"
+          ],
+          "Laboratory techniques in Physiology": [
+            "Microscopy: Types & Biological Applications", "Hematological Techniques: Blood Counts & Hemoglobinometry",
+            "Cardiovascular Assessments: ECG, Blood Pressure & Pulse", "Respiratory Assessments: Spirometry & Peak Flow",
+            "Nerve-Muscle Physiology: EMG & Nerve Conduction", "Biochemical techniques: Osmometry & Chromatography",
+            "Ethical Handling of Animal Models in Research"
+          ],
+          "Biostatistics and Research Methodology in Physiology": [
+            "Data Types in Physiological Research", "Normal Distribution of Physiological Variables",
+            "Standard Error & Confidence Intervals", "Correlation between Physiological Parameters",
+            "T-tests & ANOVA in Comparing Groups", "Regression Analysis in Predictor Modeling",
+            "Sampling Techniques in Human Studies", "Ethical Conduct in Human Subject Research"
+          ]
+        },
+        Biochemistry: {
+          "Cellular & Molecular": [
+            "Water, pH & Buffers", "Structure & Function of Amino Acids",
+            "Protein Structure & Folding", "Enzymes: Kinetics & Regulation",
+            "Biological Oxidation & Bioenergetics", "Cell Membrane Structure & Transport"
+          ],
+          "Carbohydrate Metabolism": [
+            "Digestion & Absorption of Carbohydrates", "Glycolysis & Rapoport-Luebering Cycle",
+            "Citric Acid Cycle (TCA)", "Gluconeogenesis & Glycogen Metabolism",
+            "HMP Shunt & Uronic Acid Pathway", "Metabolism of Fructose & Galactose",
+            "Regulation of Blood Glucose & Diabetes"
+          ],
+          "Lipid Metabolism": [
+            "Digestion & Absorption of Lipids", "Fatty Acid Oxidation (Alpha, Beta, Gamma)",
+            "Ketogenesis & Ketolysis", "Fatty Acid & Triacylglycerol Synthesis",
+            "Cholesterol Synthesis & Metabolism", "Lipoproteins: Metabolism & Disorders",
+            "Eicosanoids: Prostaglandins & Leukotrienes"
+          ],
+          "Protein & Amino Acid Metabolism": [
+            "Digestion & Absorption of Proteins", "Nitrogen Metabolism: Urea Cycle",
+            "Catabolism of Carbon Skeletons", "Specialized Products of Amino Acids",
+            "Inborn Errors of Amino Acid Metabolism"
+          ],
+          "Nucleotide & Nucleic Acid": [
+            "Nucleotide Synthesis & Degradation", "DNA Structure, Replication & Repair",
+            "Transcription & RNA Processing", "Genetic Code & Translation",
+            "Regulation of Gene Expression", "Recombinant DNA Technology & PCR"
+          ],
+          "Clinical Biochemistry": [
+            "Vitamins: Fat Soluble & Water Soluble", "Minerals: Macro & Micro Elements",
+            "Heme Synthesis & Porphyrias", "Hemoglobinopathies & Bilirubin Metabolism",
+            "Acid-Base Balance & Electrolytes", "Organ Function Tests (Liver, Renal, Thyroid)",
+            "Plasma Proteins & Immunoglobulins", "Biochemistry of Cancer & Free Radicals"
+          ]
+        },
+        Pathology: {
+          "General Pathology": [
+            "Cell Injury, Adaptations & Death", "Acute & Chronic Inflammation",
+            "Tissue Repair & Wound Healing", "Hemodynamic Disorders & Shock",
+            "Genetic & Pediatric Diseases", "Diseases of Immunity",
+            "Neoplasia: Biology & Epidemiology", "Infectious Diseases: General Principles",
+            "Environmental & Nutritional Pathology"
+          ],
+          "Hematopathology": [
+            "Red Cell Disorders: Anemias", "White Cell Disorders: Leukopenia & Leukocytosis",
+            "Neoplastic Proliferations of WBCs", "Bleeding & Thrombotic Disorders",
+            "Blood Groups & Transfusion Medicine"
+          ],
+          "Systemic Pathology I": [
+            "Blood Vessels: Atherosclerosis & Vasculitis", "Heart: Ischemic, Valvular & Congenital",
+            "Lung: Obstructive, Restrictive & Vascular", "Head & Neck: Oral & Salivary Glands",
+            "GI Tract: Esophagus, Stomach & Intestines", "Liver, Gallbladder & Biliary Tract",
+            "Pancreas: Exocrine & Endocrine"
+          ],
+          "Systemic Pathology II": [
+            "Kidney: Glomerular & Tubulointerstitial", "Lower Urinary Tract & Male Genital System",
+            "Female Genital System & Breast", "Endocrine System: Pituitary, Thyroid, Adrenal",
+            "Skin: Inflammatory & Neoplastic", "Bones, Joints & Soft Tissue Tumors",
+            "Peripheral Nerve & Skeletal Muscle", "Central Nervous System: Trauma, Stroke, Tumors"
+          ]
+        },
+        Pharmacology: {
+          "General Pharmacology": [
+            "Pharmacokinetics: Absorption & Distribution", "Pharmacokinetics: Metabolism & Excretion",
+            "Pharmacodynamics: Receptor Mechanisms", "Adverse Drug Reactions & Toxicity",
+            "Drug Discovery & Clinical Trials"
+          ],
+          "Autonomic Nervous System": [
+            "Cholinergic Agonists & Antagonists", "Adrenergic Agonists & Antagonists",
+            "Skeletal Muscle Relaxants", "Local Anesthetics"
+          ],
+          "Autacoids & Respiratory": [
+            "Histamine, Bradykinin & 5-HT", "NSAIDs & Anti-gout Drugs",
+            "Drugs for Bronchial Asthma & COPD", "Cough Suppressants & Mucolytics"
+          ],
+          "Cardiovascular & Renal": [
+            "Diuretics & Antidiuretics", "Drugs for Hypertension",
+            "Drugs for Heart Failure", "Antiarrhythmic Drugs",
+            "Antianginal Drugs", "Hypolipidemic Drugs"
+          ],
+          "Central Nervous System": [
+            "General Anesthetics", "Sedative-Hypnotics & Alcohol",
+            "Antiepileptic Drugs", "Antiparkinsonian Drugs",
+            "Antipsychotics & Antimanic Drugs", "Antidepressants & Antianxiety Drugs",
+            "Opioid Analgesics & Antagonists"
+          ],
+          "Endocrine Pharmacology": [
+            "Hypothalamic & Pituitary Hormones", "Thyroid & Antithyroid Drugs",
+            "Insulin & Oral Hypoglycemics", "Corticosteroids",
+            "Estrogens, Progestins & Contraceptives", "Androgens & Erectile Dysfunction Drugs",
+            "Drugs Affecting Calcium Balance"
+          ],
+          "Chemotherapy": [
+            "General Principles of Antimicrobials", "Beta-Lactam Antibiotics",
+            "Sulfonamides & Quinolones", "Tetracyclines & Chloramphenicol",
+            "Aminoglycosides & Macrolides", "Antitubercular & Antileprotic Drugs",
+            "Antifungal & Antiviral Drugs", "Antiprotozoal & Anthelmintic Drugs",
+            "Anticancer Drugs", "Immunosuppressants"
+          ],
+          "Gastrointestinal & Hematology": [
+            "Drugs for Peptic Ulcer & GERD", "Emetics, Antiemetics & Prokinetics",
+            "Drugs for Constipation & Diarrhea", "Hematinics & Erythropoietin",
+            "Coagulants & Anticoagulants", "Fibrinolytics & Antiplatelet Drugs"
+          ]
+        },
+        Microbiology: {
+          "General Microbiology": [
+            "History & Classification of Microbes", "Morphology & Physiology of Bacteria",
+            "Sterilization & Disinfection", "Culture Media & Identification Methods",
+            "Bacterial Genetics & Drug Resistance"
+          ],
+          "Immunology": [
+            "Antigens & Antibodies", "Antigen-Antibody Reactions",
+            "Complement System", "Immune Response: Humoral & Cellular",
+            "Hypersensitivity & Autoimmunity", "Immunodeficiency & Transplantation",
+            "Vaccines & Immunotherapy"
+          ],
+          "Systemic Bacteriology": [
+            "Staphylococci & Streptococci", "Neisseria & Corynebacterium",
+            "Bacillus & Clostridium", "Enterobacteriaceae (E. coli, Salmonella)",
+            "Vibrio & Pseudomonas", "Mycobacteria (TB & Leprosy)",
+            "Spirochetes & Rickettsiae", "Chlamydia & Mycoplasma"
+          ],
+          "Virology": [
+            "General Properties of Viruses", "Virus-Host Interactions", "Bacteriophages",
+            "Poxviruses & Herpesviruses", "Hepatitis Viruses",
+            "Orthomyxo & Paramyxoviruses", "Retroviruses (HIV)",
+            "Arboviruses & Rhabdoviruses", "Oncogenic Viruses"
+          ],
+          "Mycology": [
+            "General Properties of Fungi", "Superficial & Subcutaneous Mycoses",
+            "Systemic & Opportunistic Mycoses", "Antifungal Susceptibility Testing"
+          ],
+          "Parasitology": [
+            "General Parasitology Principles", "Protozoa: Amoebae & Flagellates",
+            "Protozoa: Plasmodium & Leishmania", "Helminths: Cestodes (Tapeworms)",
+            "Helminths: Trematodes (Flukes)", "Helminths: Nematodes (Roundworms)"
+          ],
+          "Clinical Microbiology": [
+            "Sepsis & Pyrexia of Unknown Origin", "Infections of CNS & Respiratory Tract",
+            "UTI & Diarrheal Diseases", "Sexually Transmitted Infections",
+            "Hospital Acquired Infections"
+          ]
+        }
+      },
+      Clinical: {
+        Medicine: {
+          "Cardiology": [
+            "History & Physical Exam in Cardiology", "Heart Failure: Acute & Chronic",
+            "Valvular Heart Disease: Mitral & Aortic", "Ischemic Heart Disease: Stable Angina & ACS",
+            "Arrhythmias: SVT, AFib, Heart Blocks", "Infective Endocarditis & Myocarditis",
+            "Pericardial Diseases", "Hypertension: Essential & Secondary",
+            "Congenital Heart Disease in Adults"
+          ],
+          "Pulmonology": [
+            "Approach to Respiratory Disease", "Asthma & COPD Management",
+            "Pneumonia: Community & Hospital Acquired", "Tuberculosis: Pulmonary & Extrapulmonary",
+            "Bronchiectasis & Cystic Fibrosis", "Interstitial Lung Diseases",
+            "Pulmonary Embolism & Hypertension", "Pleural Effusion & Pneumothorax",
+            "Sleep Apnea & Respiratory Failure"
+          ],
+          "Gastroenterology & Hepatology": [
+            "Esophageal Disorders: GERD & Achalasia", "Peptic Ulcer Disease & H. pylori",
+            "Malabsorption & Celiac Disease", "Inflammatory Bowel Disease (UC & Crohn's)",
+            "Irritable Bowel Syndrome", "Acute & Chronic Hepatitis",
+            "Cirrhosis & Its Complications", "Gallbladder & Biliary Tract Diseases",
+            "Acute & Chronic Pancreatitis"
+          ],
+          "Nephrology": [
+            "Assessment of Renal Function", "Acute Kidney Injury (AKI)",
+            "Chronic Kidney Disease (CKD)", "Glomerular Diseases: Nephritic & Nephrotic",
+            "Tubulointerstitial Diseases", "Polycystic Kidney Disease",
+            "Urinary Tract Infections", "Electrolyte & Acid-Base Disorders"
+          ],
+          "Neurology": [
+            "Neurological Examination & Localization", "Stroke: Ischemic & Hemorrhagic",
+            "Epilepsy & Status Epilepticus", "Headache: Migraine, Tension, Cluster",
+            "Demyelinating Diseases: Multiple Sclerosis", "Movement Disorders: Parkinson's & Chorea",
+            "Dementia: Alzheimer's & Vascular", "CNS Infections: Meningitis & Encephalitis",
+            "Neuromuscular Disorders: MG & GBS"
+          ],
+          "Endocrinology": [
+            "Diabetes Mellitus: Type 1, 2 & Emergencies", "Thyroid Disorders: Hyper & Hypothyroidism",
+            "Pituitary Disorders: Prolactinoma & Acromegaly", "Adrenal Disorders: Cushing's & Addison's",
+            "Calcium Metabolism: Hyper & Hypocalcemia", "Reproductive Endocrinology",
+            "Metabolic Bone Disease: Osteoporosis"
+          ],
+          "Rheumatology": [
+            "Approach to Joint Pain", "Rheumatoid Arthritis",
+            "Systemic Lupus Erythematosus (SLE)", "Spondyloarthritides (AS, Psoriatic)",
+            "Crystal Arthropathies (Gout, Pseudogout)", "Vasculitis: Large, Medium & Small Vessel",
+            "Osteoarthritis & Fibromyalgia"
+          ],
+          "Hematology & Oncology": [
+            "Approach to Anemia", "Myeloproliferative Neoplasms",
+            "Acute & Chronic Leukemias", "Lymphomas: Hodgkin & Non-Hodgkin",
+            "Multiple Myeloma", "Bleeding & Clotting Disorders",
+            "Principles of Cancer Therapy"
+          ],
+          "Infectious Diseases": [
+            "Fever of Unknown Origin", "Sepsis & Septic Shock",
+            "HIV/AIDS & Opportunistic Infections", "Malaria, Typhoid & Dengue",
+            "Zoonotic & Rickettsial Infections", "Antimicrobial Stewardship"
+          ],
+          "Dermatology": [
+            "Terminology & Morphology of Lesions", "Eczema & Psoriasis",
+            "Acne & Rosacea", "Bacterial, Viral & Fungal Skin Infections",
+            "Vesiculobullous Disorders", "Cutaneous Manifestations of Systemic Disease"
+          ]
+        },
+        Surgery: {
+          "General Surgery": [
+            "Metabolic Response to Injury", "Shock & Blood Transfusion",
+            "Fluid, Electrolyte & Acid-Base Balance", "Surgical Nutrition",
+            "Wound Healing & Scars", "Surgical Infections & Antibiotics",
+            "Principles of Anesthesia & Pain Management", "Trauma: Primary & Secondary Survey"
+          ],
+          "Systemic Surgery I": [
+            "Skin & Soft Tissue Tumors", "Arterial Disorders: PAD & Aneurysms",
+            "Venous Disorders: Varicose Veins & DVT", "Lymphatic System Disorders",
+            "Breast: Benign & Malignant Diseases", "Thyroid, Parathyroid & Adrenal Surgery",
+            "Salivary Gland Disorders"
+          ],
+          "Abdominal Surgery": [
+            "Abdominal Wall & Hernias", "Peritoneum, Omentum & Mesentery",
+            "Esophagus: Perforation & Cancer", "Stomach & Duodenum: PUD & Cancer",
+            "Small Intestine: Obstruction & Fistulae", "Appendix: Acute Appendicitis",
+            "Large Intestine: IBD & Colorectal Cancer", "Rectum & Anal Canal: Hemorrhoids, Fissure, Fistula"
+          ],
+          "Hepatobiliary & Pancreas": [
+            "Liver: Abscess, Cysts & Tumors", "Gallbladder: Cholecystitis & Gallstones",
+            "Biliary Tree: Obstruction & Cancer", "Pancreas: Pancreatitis & Cancer",
+            "Spleen: Trauma & Splenectomy"
+          ],
+          "Urology": [
+            "Congenital Anomalies of Urogenital Tract", "Urinary Calculi: Renal, Ureteric, Vesical",
+            "Urinary Tract Trauma", "Prostate: BPH & Carcinoma",
+            "Bladder & Renal Cell Carcinoma", "Scrotal Swellings: Hydrocele, Varicocele, Tumors"
+          ],
+          "Orthopedics": [
+            "General Principles of Fractures", "Upper Limb Fractures & Dislocations",
+            "Lower Limb Fractures & Dislocations", "Spinal Injuries & Disc Prolapse",
+            "Bone & Joint Infections (Osteomyelitis)", "Bone Tumors: Benign & Malignant",
+            "Arthritis: OA, RA & Gouty", "Pediatric Orthopedics & Congenital Deformities"
+          ],
+          "Specialty Surgery": [
+            "Neurosurgery: Head Injury & Tumors", "Cardiothoracic Surgery: Lung & Heart",
+            "Plastic & Reconstructive Surgery", "Pediatric Surgery Principles"
+          ]
+        },
+        Pediatrics: {
+          "Neonatology": [
+            "Care of Normal Newborn", "Preterm & Low Birth Weight Infants",
+            "Neonatal Resuscitation", "Neonatal Jaundice & Kernicterus",
+            "Neonatal Infections & Sepsis", "Respiratory Distress in Newborn",
+            "Birth Injuries & Congenital Malformations"
+          ],
+          "Growth, Development & Nutrition": [
+            "Normal Growth & Milestones", "Developmental Delay & Autism",
+            "Infant Feeding & Breastfeeding", "Protein Energy Malnutrition (Kwashiorkor, Marasmus)",
+            "Vitamin & Mineral Deficiencies", "Obesity in Children"
+          ],
+          "Pediatric Medicine I": [
+            "Immunization Schedule & Cold Chain", "Infectious Diseases: Measles, Mumps, Rubella",
+            "Pediatric HIV & Tuberculosis", "Diarrheal Diseases & Dehydration",
+            "Respiratory: Croup, Bronchiolitis, Pneumonia", "Cardiology: Congenital Heart Diseases, Rheumatic Fever"
+          ],
+          "Pediatric Medicine II": [
+            "Nephrology: Nephrotic Syndrome, AGN, UTI", "Hematology: Anemias, Thalassemia, Leukemia",
+            "Neurology: Meningitis, Encephalitis, Epilepsy", "Endocrinology: Juvenile Diabetes, Hypothyroidism",
+            "Pediatric Emergencies: Poisoning, Foreign Body"
+          ]
+        },
+        "Obstetrics & Gynecology": {
+          "Obstetrics I": [
+            "Anatomy of Female Pelvis & Fetal Skull", "Physiology of Pregnancy & Antenatal Care",
+            "Fetal Surveillance & Ultrasound", "Normal Labor: Stages & Management",
+            "Malpresentations: Breech, Transverse", "Multiple Pregnancy"
+          ],
+          "Obstetrics II": [
+            "Hypertensive Disorders: Preeclampsia, Eclampsia", "Antepartum Hemorrhage: Placenta Previa, Abruption",
+            "Medical Disorders in Pregnancy (Anemia, Diabetes)", "Preterm Labor & PROM",
+            "Postpartum Hemorrhage (PPH)", "Obstetric Emergencies & Operative Delivery"
+          ],
+          "Gynecology I": [
+            "Menstrual Cycle & Its Disorders", "Puberty & Menopause",
+            "Infertility: Evaluation & Management", "Polycystic Ovarian Syndrome (PCOS)",
+            "Endometriosis & Adenomyosis", "Pelvic Inflammatory Disease"
+          ],
+          "Gynecology II": [
+            "Benign & Malignant Lesions of Cervix", "Uterine Fibroids & Endometrial Cancer",
+            "Ovarian Tumors: Benign & Malignant", "Urogenital Prolapse & Stress Incontinence",
+            "Contraception & MTP", "Gynecological Procedures"
+          ]
+        },
+        Psychiatry: {
+          "General Psychiatry": [
+            "History Taking & Mental State Exam", "Classification of Mental Disorders",
+            "Theories of Personality & Development"
+          ],
+          "Clinical Disorders I": [
+            "Schizophrenia & Other Psychotic Disorders", "Mood Disorders: Depression & Bipolar",
+            "Anxiety Disorders: GAD, Panic, Phobias", "Obsessive Compulsive Disorder (OCD)",
+            "Stress Related Disorders: PTSD"
+          ],
+          "Clinical Disorders II": [
+            "Somatoform & Dissociative Disorders", "Personality Disorders",
+            "Eating & Sleep Disorders", "Sexual Dysfunctions",
+            "Substance Use Disorders: Alcohol, Opioids"
+          ],
+          "Special Populations": [
+            "Child & Adolescent Psychiatry (ADHD, Autism)", "Geriatric Psychiatry (Dementia, Depression)",
+            "Emergency Psychiatry & Suicide Prevention", "Psychopharmacology & ECT"
+          ]
+        },
+        "Community Medicine": {
+          "Biostatistics and Research Methodology": [
+            "Introduction to Biostatistics & Data Types", "Measures of Central Tendency & Dispersion",
+            "Probability & Normal Distribution", "Sampling Methods & Sample Size Calculation",
+            "Hypothesis Testing: P-values & Confidence Intervals", "Parametric Tests (t-test, ANOVA)",
+            "Non-parametric Tests (Chi-square, Mann-Whitney)", "Correlation & Regression Analysis",
+            "Research Design: Observational & Experimental", "Clinical Trials: Phases & Randomization",
+            "Systematic Reviews & Meta-analysis", "Ethical Principles in Medical Research"
+          ],
+          "Epidemiology": [
+            "Concepts of Health & Disease", "Epidemiological Methods: Descriptive & Analytical",
+            "Screening for Disease", "Infectious Disease Epidemiology",
+            "Non-Communicable Disease Epidemiology"
+          ],
+          "Environmental & Occupational": [
+            "Water, Air, Noise & Light Pollution", "Waste Disposal & Sanitation",
+            "Entomology: Vectors & Control", "Occupational Health: Hazards & Pneumoconiosis",
+            "Disaster Management"
+          ],
+          "Social & Preventive Medicine": [
+            "Nutrition & Health: Assessment & Programs", "Maternal & Child Health (MCH)",
+            "Family Planning & Demography", "Preventive Geriatrics & Mental Health",
+            "Health Education & Communication"
+          ],
+          "Health Administration": [
+            "Health Planning & Management", "National Health Programs (NHM, RNTCP, etc.)",
+            "International Health Organizations (WHO, UNICEF)", "Primary Health Care & Health Systems"
+          ]
+        }
+      }
+    };
+
+    const API_URL = "https://medquest-api.olisamontfortevaristus.workers.dev/api/questions/generate";
+    const STORAGE_KEY = "medquest_frontend_v1";
+    let timerId = null;
+
+    const state = {
+      view: "dashboard", // dashboard | quiz | stats
+      course: null,
+      division: null,
+      subdivision: null,
+      topics: [],
+      difficulty: "Medium",
+      pattern: "straightforward",
+      count: 5,
+      timed: false,
+      quiz: null
+    };
+
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return { stats: { totalQuestions: 0, correctAnswers: 0, streak: 0 }, sessions: [] };
+    }
+
+    function saveStore(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch {}
+    }
+
+    function clearQuizTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    async function fetchQuestion(course, division, subdivision, topics, difficulty, pattern) {
+      const recent = ((state.quiz && state.quiz.questions) || []).map(q => q.text).slice(-6);
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 45000);
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ course, division, subdivision, topics, difficulty, pattern, recent }),
+          signal: controller.signal
+        });
+        const q = await res.json().catch(() => null);
+        if (!res.ok || !q || !q.text || !Array.isArray(q.options)) throw new Error((q && q.error) || "Server error");
+        return q;
+      } catch (e) {
+        throw new Error(e.name === "AbortError" ? "The server took too long to reply." : "Couldn't load a question. Check your internet connection and try again.");
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    async function startQuiz() {
+      clearQuizTimer();
+      const qState = {
+        course: state.course,
+        division: state.division,
+        subdivision: state.subdivision,
+        topics: [...state.topics],
+        difficulty: state.difficulty,
+        pattern: state.pattern,
+        count: state.count,
+        timed: state.timed,
+        questions: [],
+        currentIndex: 0,
+        selectedOption: null,
+        isAnswered: false,
+        score: 0,
+        loading: true,
+        isFinished: false,
+        isReviewMode: false,
+        timeLeft: state.count * 60,
+        startTime: Date.now(),
+        userAnswers: new Array(state.count).fill(null)
+      };
+      state.quiz = qState;
+      state.view = "quiz";
+      render();
+
+      let first;
+      try {
+        first = await fetchQuestion(qState.course, qState.division, qState.subdivision, qState.topics, qState.difficulty, qState.pattern);
+      } catch (e) {
+        if (state.view !== "quiz" || state.quiz !== qState) return;
+        qState.loading = false;
+        qState.error = e.message;
+        render();
+        return;
+      }
+      if (state.view !== "quiz" || state.quiz !== qState) return;
+      qState.questions.push(first);
+      qState.loading = false;
+      startQuizTimer();
+      render();
+
+      // Pre-load remaining questions in background
+      for (let i = 1; i < qState.count; i++) {
+        if (state.view !== "quiz" || state.quiz !== qState) break;
+        let nextQ;
+        try {
+          nextQ = await fetchQuestion(qState.course, qState.division, qState.subdivision, qState.topics, qState.difficulty, qState.pattern);
+        } catch (e) {
+          break;
+        }
+        if (state.view === "quiz" && state.quiz === qState) {
+          qState.questions.push(nextQ);
+        }
+      }
+    }
+
+    function startQuizTimer() {
+      clearQuizTimer();
+      const q = state.quiz;
+      if (!q || !q.timed || q.loading || q.isFinished || q.isReviewMode) return;
+      timerId = setInterval(() => {
+        if (!state.quiz || state.view !== "quiz" || state.quiz.isFinished) {
+          clearQuizTimer();
+          return;
+        }
+        state.quiz.timeLeft -= 1;
+        const el = document.getElementById("quiz-timer");
+        if (el) {
+          const m = Math.floor(Math.max(0, state.quiz.timeLeft) / 60);
+          const s = String(Math.max(0, state.quiz.timeLeft) % 60).padStart(2, "0");
+          el.textContent = `${m}:${s}`;
+        }
+        if (state.quiz.timeLeft <= 0) {
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function finishQuiz() {
+      clearQuizTimer();
+      const q = state.quiz;
+      if (!q || q.isFinished) return;
+      q.isFinished = true;
+      const timeTaken = Math.floor((Date.now() - q.startTime) / 1000);
+      const store = loadStore();
+      store.stats.totalQuestions += q.questions.length;
+      store.stats.correctAnswers += q.score;
+      store.stats.streak = q.score === q.questions.length ? store.stats.streak + 1 : 0;
+      store.sessions.unshift({
+        id: String(Date.now()),
+        course: q.course,
+        division: q.division,
+        subdivision: q.subdivision,
+        score: q.score,
+        total: q.questions.length,
+        timeTaken,
+        timestamp: new Date().toISOString()
+      });
+      store.sessions = store.sessions.slice(0, 20);
+      saveStore(store);
+      render();
+    }
+
+    function renderNav() {
+      const cBtn = document.getElementById("nav-courses");
+      const sBtn = document.getElementById("nav-stats");
+      const isCourses = state.view === "dashboard";
+      const isStats = state.view === "stats";
+      cBtn.textContent = "Courses";
+      sBtn.textContent = "Progress";
+      cBtn.className = `px-3 sm:px-4 py-2 rounded-xl text-[10px] sm:text-xs font-bold uppercase tracking-widest transition-all ${isCourses ? "text-white bg-white/10" : "text-slate-500 hover:text-slate-300"}`;
+      sBtn.className = `px-3 sm:px-4 py-2 rounded-xl text-[10px] sm:text-xs font-bold uppercase tracking-widest transition-all ${isStats ? "text-white bg-white/10" : "text-slate-500 hover:text-slate-300"}`;
+    }
+
+    function renderDashboard() {
+      if (!state.course) {
+        return `
+          <div class="max-w-6xl mx-auto py-8 space-y-14">
+            <div class="text-center space-y-6">
+              <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-[10px] font-bold uppercase tracking-[0.2em]">
+                Next-Gen Medical Prep
+              </div>
+              <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-[0.95] text-gradient">
+                Medical Education <br class="hidden md:block" /> Platform
+              </h1>
+              <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto font-medium leading-relaxed">
+                Precision-engineered study sessions powered by clinical intelligence. Select your track to begin.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              <button data-pick-course="Preclinical" class="group relative p-10 glass-card glass-card-hover rounded-[40px] text-left overflow-hidden inner-glow">
+                <div class="space-y-6">
+                  <div class="w-16 h-16 bg-brand-500/20 rounded-2xl flex items-center justify-center text-brand-400 border border-brand-500/30 text-2xl font-bold">P</div>
+                  <div>
+                    <h2 class="text-3xl font-bold mb-3 text-slate-100">Preclinical</h2>
+                    <p class="text-slate-400 text-lg leading-relaxed">Master foundational sciences: Anatomy, Physiology, Biochemistry, and more.</p>
+                  </div>
+                  <div class="text-brand-400 font-bold text-sm uppercase tracking-widest">Enter Track &rarr;</div>
+                </div>
+              </button>
+              <button data-pick-course="Clinical" class="group relative p-10 glass-card glass-card-hover rounded-[40px] text-left overflow-hidden inner-glow">
+                <div class="space-y-6">
+                  <div class="w-16 h-16 bg-indigo-500/20 rounded-2xl flex items-center justify-center text-indigo-400 border border-indigo-500/30 text-2xl font-bold">C</div>
+                  <div>
+                    <h2 class="text-3xl font-bold mb-3 text-slate-100">Clinical</h2>
+                    <p class="text-slate-400 text-lg leading-relaxed">Advanced clinical vignettes, board-style cases, and diagnostic reasoning.</p>
+                  </div>
+                  <div class="text-indigo-400 font-bold text-sm uppercase tracking-widest">Enter Track &rarr;</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (!state.division) {
+        const divisions = Object.keys(COURSES[state.course]);
+        return `
+          <div class="max-w-6xl mx-auto py-4 space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div class="space-y-4">
+                <button id="dash-back" class="inline-flex items-center text-slate-500 hover:text-white font-bold text-xs uppercase tracking-widest">&larr; Back to Tracks</button>
+                <h1 class="text-4xl md:text-5xl font-bold text-slate-100 tracking-tight">${esc(state.course)} Subjects</h1>
+              </div>
+              <div class="px-4 py-2 bg-white/5 border border-white/10 rounded-2xl text-slate-400 text-sm font-medium">
+                ${divisions.length} Subjects Available
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${divisions.map(div => `
+                <button data-pick-division="${esc(div)}" class="p-8 glass-card rounded-3xl hover:border-brand-500/50 transition-all text-left flex justify-between items-center group inner-glow">
+                  <div class="space-y-1">
+                    <span class="block text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-brand-400">Subject</span>
+                    <span class="font-bold text-xl text-slate-200 group-hover:text-white">${esc(div)}</span>
+                  </div>
+                  <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-all">&rarr;</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      if (!state.subdivision) {
+        const subs = Object.keys(COURSES[state.course][state.division]);
+        return `
+          <div class="max-w-6xl mx-auto py-4 space-y-10">
+            <div class="space-y-4">
+              <button id="dash-back" class="inline-flex items-center text-slate-500 hover:text-white font-bold text-xs uppercase tracking-widest">&larr; Back to ${esc(state.course)}</button>
+              <h1 class="text-4xl md:text-5xl font-bold text-slate-100 tracking-tight">${esc(state.division)}</h1>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${subs.map(sub => `
+                <button data-pick-sub="${esc(sub)}" class="p-8 glass-card rounded-3xl hover:border-brand-500/50 transition-all text-left flex justify-between items-center group inner-glow">
+                  <div class="space-y-1">
+                    <span class="block text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-brand-400">Module</span>
+                    <span class="font-bold text-xl text-slate-200 group-hover:text-white">${esc(sub)}</span>
+                  </div>
+                  <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-all">&rarr;</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      const topics = COURSES[state.course][state.division][state.subdivision];
+      const counts = state.pattern === "clinical_vignette" ? [1, 2] : [1, 2, 3, 4, 5];
+
+      return `
+        <div class="max-w-6xl mx-auto py-4 space-y-10">
+          <div class="space-y-4">
+            <button id="dash-back" class="inline-flex items-center text-slate-500 hover:text-white font-bold text-xs uppercase tracking-widest">&larr; Back to ${esc(state.division)}</button>
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-100 tracking-tight">${esc(state.subdivision)}</h1>
+            <p class="text-slate-500 font-bold uppercase tracking-widest text-xs">${esc(state.division)} &bull; ${esc(state.course)}</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-6">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold uppercase tracking-widest text-white">Select Topics</h3>
+                <div class="flex gap-6">
+                  <button id="topics-all" class="text-[10px] font-bold uppercase tracking-widest text-brand-400 hover:text-brand-300">Select All</button>
+                  <button id="topics-clear" class="text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-slate-300">Clear</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${topics.map(topic => {
+                  const active = state.topics.includes(topic);
+                  return `
+                    <button data-toggle-topic="${esc(topic)}" class="p-5 glass-card rounded-2xl transition-all text-left flex justify-between items-center group inner-glow ${active ? "border-brand-500 bg-brand-500/10" : "hover:border-slate-700"}">
+                      <span class="font-bold text-base pr-4 ${active ? "text-brand-400" : "text-slate-400 group-hover:text-slate-200"}">${esc(topic)}</span>
+                      <div class="w-6 h-6 rounded-full border-2 shrink-0 flex items-center justify-center text-xs ${active ? "bg-brand-500 border-brand-500 text-white" : "border-slate-700"}">
+                        ${active ? "&#10003;" : ""}
+                      </div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div class="glass-card rounded-[40px] p-8 space-y-8 inner-glow sticky top-28">
+                <div class="space-y-4">
+                  <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Difficulty</h3>
+                  <div class="grid grid-cols-3 gap-2">
+                    ${["Easy", "Medium", "Hard"].map(lvl => `
+                      <button data-difficulty="${lvl}" class="py-3 rounded-xl border-2 font-bold text-xs uppercase tracking-widest transition-all ${state.difficulty === lvl ? "border-brand-500 bg-brand-500/10 text-brand-400" : "border-slate-800 bg-slate-900 text-slate-500 hover:border-slate-700"}">${lvl}</button>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Style</h3>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button data-pattern="straightforward" class="py-3 rounded-xl border-2 font-bold text-xs uppercase tracking-widest transition-all ${state.pattern === "straightforward" ? "border-brand-500 bg-brand-500/10 text-brand-400" : "border-slate-800 bg-slate-900 text-slate-500 hover:border-slate-700"}">Recall</button>
+                    <button data-pattern="clinical_vignette" class="py-3 rounded-xl border-2 font-bold text-xs uppercase tracking-widest transition-all ${state.pattern === "clinical_vignette" ? "border-brand-500 bg-brand-500/10 text-brand-400" : "border-slate-800 bg-slate-900 text-slate-500 hover:border-slate-700"}">Vignette</button>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Count</h3>
+                  <div class="flex gap-1.5">
+                    ${counts.map(c => `
+                      <button data-count="${c}" class="w-8 h-8 rounded-lg text-[10px] font-bold border-2 flex items-center justify-center transition-all ${state.count === c ? "bg-brand-500 border-brand-500 text-white" : "bg-slate-900 border-slate-800 text-slate-500 hover:border-slate-700"}">${c}</button>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-6 border-t border-slate-800">
+                  <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Timed</h3>
+                  <button id="toggle-timed" class="w-12 h-6 rounded-full p-1 transition-colors ${state.timed ? "bg-brand-500" : "bg-slate-800"}">
+                    <div class="w-4 h-4 bg-white rounded-full transition-transform ${state.timed ? "translate-x-6" : "translate-x-0"}"></div>
+                  </button>
+                </div>
+
+                <button id="start-quiz" ${state.topics.length === 0 ? "disabled" : ""} class="w-full py-5 rounded-2xl font-bold text-sm uppercase tracking-[0.2em] transition-all shadow-lg ${state.topics.length > 0 ? "bg-brand-500 text-white hover:bg-brand-600 shadow-brand-500/20" : "bg-slate-800 text-slate-500 cursor-not-allowed"}">
+                  Start Session
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const q = state.quiz;
+      if (!q) return "";
+
+      if (q.loading) {
+        return `
+          <div class="flex flex-col items-center justify-center min-h-[60vh] space-y-8">
+            <div class="w-16 h-16 border-4 border-slate-800 border-t-brand-500 rounded-full animate-spin"></div>
+            <div class="text-center space-y-2">
+              <h2 class="text-2xl font-bold text-white uppercase tracking-tight">Initializing Session</h2>
+              <p class="text-slate-400 text-[10px] tracking-[0.3em] uppercase font-bold">Please wait while we prepare your session.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      if (q.error && !q.questions.length) {
+        return `
+          <div class="flex flex-col items-center justify-center min-h-[60vh] space-y-6 text-center">
+            <h2 class="text-2xl font-bold text-white">Couldn't start the session</h2>
+            <p class="text-slate-400 max-w-md">${esc(q.error)}</p>
+            <div class="flex gap-3">
+              <button id="quiz-retry" class="px-8 py-4 bg-brand-500 text-white rounded-2xl font-bold uppercase tracking-widest text-xs">Try again</button>
+              <button id="quiz-cancel" class="px-8 py-4 bg-slate-800 text-white rounded-2xl font-bold uppercase tracking-widest text-xs">Back</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (q.isFinished && !q.isReviewMode) {
+        const accuracy = Math.round((q.score / q.questions.length) * 100);
+        const timeTaken = Math.floor((Date.now() - q.startTime) / 1000);
+        return `
+          <div class="max-w-4xl mx-auto py-12 text-center space-y-14">
+            <div class="space-y-6">
+              <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em]">Session Complete</div>
+              <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-none text-gradient">Clinical Results</h1>
+              <p class="text-slate-400 text-lg md:text-xl font-medium">${esc(q.subdivision)} &bull; ${esc(q.division)}</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="glass-card p-10 rounded-[40px] inner-glow">
+                <div class="text-5xl font-black mb-2 text-emerald-400">${accuracy}%</div>
+                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Accuracy</div>
+              </div>
+              <div class="glass-card p-10 rounded-[40px] inner-glow">
+                <div class="text-5xl font-black mb-2 text-brand-400">${q.score}/${q.questions.length}</div>
+                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Score</div>
+              </div>
+              <div class="glass-card p-10 rounded-[40px] inner-glow">
+                <div class="text-5xl font-black mb-2 text-indigo-400">${Math.floor(timeTaken / 60)}m ${timeTaken % 60}s</div>
+                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Time</div>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+              <button id="quiz-review" class="px-12 py-5 bg-slate-800 text-white rounded-2xl font-bold hover:bg-slate-700 transition-all uppercase tracking-widest text-xs">Review Answers</button>
+              <button id="quiz-done" class="px-12 py-5 bg-brand-500 text-white rounded-2xl font-bold hover:bg-brand-600 transition-all uppercase tracking-widest text-xs shadow-lg shadow-brand-500/20">Finish Session</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const currentQ = q.questions[q.currentIndex];
+      const progress = ((q.currentIndex + 1) / q.count) * 100;
+      const mins = Math.floor(Math.max(0, q.timeLeft) / 60);
+      const secs = String(Math.max(0, q.timeLeft) % 60).padStart(2, "0");
+
+      return `
+        <div class="max-w-5xl mx-auto space-y-8">
+          <div class="glass-card p-4 md:p-6 rounded-[32px] flex flex-col md:flex-row justify-between items-center gap-6 inner-glow">
+            <div>
+              <p class="text-sm font-bold text-white uppercase tracking-widest">Question ${q.currentIndex + 1} <span class="text-slate-500">of ${q.count}</span></p>
+            </div>
+            <div class="flex-1 max-w-md w-full px-2 md:px-8">
+              <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-500 transition-all duration-300" style="width:${progress}%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-2 px-4 py-2 bg-white/5 rounded-xl border border-white/10">
+                <span class="text-[10px] uppercase tracking-widest text-brand-400 font-bold">Time</span>
+                <p id="quiz-timer" class="text-lg font-mono font-bold text-white">${mins}:${secs}</p>
+              </div>
+              <button id="quiz-cancel" class="w-10 h-10 flex items-center justify-center bg-slate-800 text-slate-400 hover:text-white hover:bg-rose-500/20 rounded-xl font-bold">&times;</button>
+            </div>
+          </div>
+
+          <div class="glass-card p-8 md:p-14 rounded-[40px] space-y-10 inner-glow">
+            <div class="space-y-6">
+              <div class="inline-flex items-center px-4 py-1.5 rounded-xl bg-brand-500/10 border border-brand-500/20 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-400">
+                ${esc(currentQ.pattern.replace("_", " "))}
+              </div>
+              <h2 class="text-xl md:text-3xl font-semibold italic text-slate-200 leading-snug">${esc(currentQ.text)}</h2>
+              <p class="text-[11px] text-slate-500">Source: ${esc(currentQ.source || "MedQuest server")}${currentQ.model ? " · " + esc(currentQ.model) : ""}${currentQ.checked ? " · checked" : ""}</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4">
+              ${currentQ.options.map((opt, idx) => {
+                const isSelected = q.selectedOption === idx;
+                const isCorrect = q.isAnswered && idx === currentQ.correctAnswer;
+                const isWrong = q.isAnswered && isSelected && idx !== currentQ.correctAnswer;
+                let btnCls = "border-slate-800 bg-slate-900/50 hover:border-slate-600";
+                let badgeCls = "bg-slate-800 text-slate-400";
+                if (isCorrect) {
+                  btnCls = "border-emerald-500 bg-emerald-500/10 text-emerald-400";
+                  badgeCls = "bg-emerald-500 text-white";
+                } else if (isWrong) {
+                  btnCls = "border-rose-500 bg-rose-500/10 text-rose-400";
+                  badgeCls = "bg-rose-500 text-white";
+                } else if (q.isAnswered) {
+                  btnCls = "border-slate-800 bg-slate-900/50 opacity-45";
+                }
+                return `
+                  <button data-answer="${idx}" ${q.isAnswered ? "disabled" : ""} class="p-6 rounded-3xl text-left transition-all border-2 flex items-center gap-5 inner-glow ${btnCls}">
+                    <div class="w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-lg shrink-0 ${badgeCls}">${String.fromCharCode(65 + idx)}</div>
+                    <span class="flex-1 font-medium italic text-base md:text-lg text-slate-300">${esc(opt)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="flex flex-col md:flex-row justify-between items-stretch md:items-start gap-6">
+            <div class="flex-1">
+              ${q.isAnswered ? `
+                <div class="glass-card p-8 rounded-[32px] inner-glow border-brand-500/20 space-y-3">
+                  <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-400">Clinical Rationale</p>
+                  <p class="text-slate-300 leading-relaxed text-base md:text-lg font-medium">${esc(currentQ.explanation)}</p>
+                </div>
+              ` : ""}
+            </div>
+            <div class="flex gap-3">
+              ${q.currentIndex > 0 && q.isReviewMode ? `
+                <button id="quiz-prev" class="px-6 py-5 bg-slate-800 text-white rounded-2xl font-bold hover:bg-slate-700">&larr;</button>
+              ` : ""}
+              ${q.isAnswered ? `
+                <div class="flex flex-col items-end gap-2">
+                  <button id="quiz-next" ${q.loadingNext ? "disabled" : ""} class="px-10 py-5 bg-white text-slate-950 rounded-2xl font-bold text-sm uppercase tracking-[0.2em] shadow-xl hover:bg-slate-100">
+                    ${q.loadingNext ? "Loading next question&hellip;" : (q.currentIndex === q.count - 1 ? (q.isReviewMode ? "Finish" : "Finish Session") : "Next Question") + " &rarr;"}
+                  </button>
+                  ${q.nextError ? `<p class="text-rose-400 text-xs max-w-xs text-right">${esc(q.nextError)} Tap Next to try again.</p>` : ""}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStats() {
+      const store = loadStore();
+      const accuracy = store.stats.totalQuestions
+        ? Math.round((store.stats.correctAnswers / store.stats.totalQuestions) * 100)
+        : 0;
+      return `
+        <div class="max-w-6xl mx-auto py-8 space-y-14">
+          <div class="space-y-6">
+            <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-[10px] font-bold uppercase tracking-[0.2em]">Clinical Performance</div>
+            <h1 class="text-5xl md:text-6xl font-bold tracking-tight leading-none text-gradient">Performance Analytics</h1>
+            <p class="text-slate-400 text-lg md:text-xl max-w-2xl font-medium">Track your diagnostic precision and knowledge retention across medical disciplines.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card p-10 rounded-[40px] inner-glow">
+              <div class="text-5xl font-bold text-brand-400 mb-2">${store.stats.totalQuestions}</div>
+              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Total Questions</div>
+            </div>
+            <div class="glass-card p-10 rounded-[40px] inner-glow">
+              <div class="text-5xl font-bold text-emerald-400 mb-2">${accuracy}%</div>
+              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Accuracy</div>
+            </div>
+            <div class="glass-card p-10 rounded-[40px] inner-glow">
+              <div class="text-5xl font-bold text-orange-400 mb-2">${store.stats.streak}</div>
+              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Current Streak</div>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <h2 class="text-2xl font-bold text-white tracking-tight">Recent Activity</h2>
+            ${store.sessions.length ? store.sessions.map(s => `
+              <div class="glass-card p-8 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 inner-glow">
+                <div class="space-y-2">
+                  <div class="flex items-center gap-3">
+                    <span class="px-2 py-0.5 rounded-lg bg-brand-500/10 text-[9px] font-bold uppercase tracking-widest text-brand-400 border border-brand-500/20">${esc(s.course)}</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">${esc(s.division)}</span>
+                  </div>
+                  <h3 class="font-bold text-2xl text-slate-100">${esc(s.subdivision)}</h3>
+                </div>
+                <div class="text-right">
+                  <div class="text-3xl font-bold text-slate-100">${s.score}<span class="text-slate-600 text-xl">/${s.total}</span></div>
+                  <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">${new Date(s.timestamp).toLocaleDateString()}</p>
+                </div>
+              </div>
+            `).join("") : `
+              <div class="glass-card p-16 text-center rounded-[40px] inner-glow">
+                <p class="text-slate-400 font-medium text-lg">No clinical records found.</p>
+                <p class="text-slate-600 text-sm mt-2">Complete your first session to see analytics.</p>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      renderNav();
+      const root = document.getElementById("app");
+      if (state.view === "dashboard") root.innerHTML = renderDashboard();
+      else if (state.view === "quiz") root.innerHTML = renderQuiz();
+      else root.innerHTML = renderStats();
+      bindEvents();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("[data-pick-course]").forEach(btn => {
+        btn.onclick = () => { state.course = btn.dataset.pickCourse; state.division = null; state.subdivision = null; state.topics = []; render(); };
+      });
+      document.querySelectorAll("[data-pick-division]").forEach(btn => {
+        btn.onclick = () => { state.division = btn.dataset.pickDivision; state.subdivision = null; state.topics = []; render(); };
+      });
+      document.querySelectorAll("[data-pick-sub]").forEach(btn => {
+        btn.onclick = () => { state.subdivision = btn.dataset.pickSub; state.topics = []; render(); };
+      });
+      document.querySelectorAll("[data-toggle-topic]").forEach(btn => {
+        btn.onclick = () => {
+          const t = btn.dataset.toggleTopic;
+          state.topics = state.topics.includes(t) ? state.topics.filter(x => x !== t) : [...state.topics, t];
+          render();
+        };
+      });
+      document.querySelectorAll("[data-difficulty]").forEach(btn => {
+        btn.onclick = () => { state.difficulty = btn.dataset.difficulty; render(); };
+      });
+      document.querySelectorAll("[data-pattern]").forEach(btn => {
+        btn.onclick = () => {
+          state.pattern = btn.dataset.pattern;
+          if (state.pattern === "clinical_vignette" && state.count > 2) state.count = 2;
+          render();
+        };
+      });
+      document.querySelectorAll("[data-count]").forEach(btn => {
+        btn.onclick = () => { state.count = Number(btn.dataset.count); render(); };
+      });
+
+      const back = document.getElementById("dash-back");
+      if (back) back.onclick = () => {
+        if (state.subdivision) { state.subdivision = null; state.topics = []; }
+        else if (state.division) state.division = null;
+        else state.course = null;
+        render();
+      };
+      const allBtn = document.getElementById("topics-all");
+      if (allBtn) allBtn.onclick = () => {
+        state.topics = [...COURSES[state.course][state.division][state.subdivision]];
+        render();
+      };
+      const clearBtn = document.getElementById("topics-clear");
+      if (clearBtn) clearBtn.onclick = () => { state.topics = []; render(); };
+      const timedBtn = document.getElementById("toggle-timed");
+      if (timedBtn) timedBtn.onclick = () => { state.timed = !state.timed; render(); };
+      const startBtn = document.getElementById("start-quiz");
+      if (startBtn) startBtn.onclick = startQuiz;
+
+      document.querySelectorAll("[data-answer]").forEach(btn => {
+        btn.onclick = () => {
+          const q = state.quiz;
+          if (!q || q.isAnswered || q.isReviewMode) return;
+          const idx = Number(btn.dataset.answer);
+          q.selectedOption = idx;
+          q.isAnswered = true;
+          q.userAnswers[q.currentIndex] = idx;
+          if (idx === q.questions[q.currentIndex].correctAnswer) q.score += 1;
+          render();
+        };
+      });
+
+      const retryBtn = document.getElementById("quiz-retry");
+      if (retryBtn) retryBtn.onclick = startQuiz;
+
+      const cancelBtn = document.getElementById("quiz-cancel");
+      if (cancelBtn) cancelBtn.onclick = () => { clearQuizTimer(); state.quiz = null; state.view = "dashboard"; render(); };
+
+      const nextBtn = document.getElementById("quiz-next");
+      if (nextBtn) nextBtn.onclick = async () => {
+        const q = state.quiz;
+        if (!q) return;
+        if (q.currentIndex < q.count - 1) {
+          if (q.currentIndex + 1 >= q.questions.length) {
+            q.loadingNext = true; q.nextError = ""; render();
+            try {
+              const extra = await fetchQuestion(q.course, q.division, q.subdivision, q.topics, q.difficulty, q.pattern);
+              q.questions.push(extra);
+            } catch (e) {
+              q.loadingNext = false; q.nextError = e.message; render();
+              return;
+            }
+            q.loadingNext = false; q.nextError = "";
+          }
+          q.currentIndex += 1;
+          if (q.isReviewMode) {
+            q.selectedOption = q.userAnswers[q.currentIndex];
+            q.isAnswered = true;
+          } else {
+            q.selectedOption = null;
+            q.isAnswered = false;
+          }
+          render();
+        } else if (q.isReviewMode) {
+          q.isReviewMode = false;
+          render();
+        } else {
+          finishQuiz();
+        }
+      };
+
+      const prevBtn = document.getElementById("quiz-prev");
+      if (prevBtn) prevBtn.onclick = () => {
+        const q = state.quiz;
+        if (q && q.currentIndex > 0) {
+          q.currentIndex -= 1;
+          q.selectedOption = q.userAnswers[q.currentIndex];
+          q.isAnswered = true;
+          render();
+        }
+      };
+
+      const reviewBtn = document.getElementById("quiz-review");
+      if (reviewBtn) reviewBtn.onclick = () => {
+        const q = state.quiz;
+        q.isReviewMode = true;
+        q.currentIndex = 0;
+        q.selectedOption = q.userAnswers[0];
+        q.isAnswered = true;
+        render();
+      };
+
+      const doneBtn = document.getElementById("quiz-done");
+      if (doneBtn) doneBtn.onclick = () => { state.quiz = null; state.view = "stats"; render(); };
+    }
+
+    document.getElementById("nav-home").onclick = () => { clearQuizTimer(); state.quiz = null; state.view = "dashboard"; state.course = null; state.division = null; state.subdivision = null; state.topics = []; render(); };
+    document.getElementById("nav-courses").onclick = () => { clearQuizTimer(); state.quiz = null; state.view = "dashboard"; render(); };
+    document.getElementById("nav-stats").onclick = () => { clearQuizTimer(); state.quiz = null; state.view = "stats"; render(); };
+
+    render();
+  </script>
+</body>
+</html>

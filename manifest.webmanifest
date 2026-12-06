@@ -1,0 +1,17 @@
+{
+  "id": "/medquest/",
+  "name": "MedQuest MCQ Prep",
+  "short_name": "MedQuest",
+  "description": "Medical MCQ practice for preclinical and clinical students",
+  "start_url": "/medquest/",
+  "scope": "/medquest/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

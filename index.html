@@ -582,7 +582,8 @@
       }
     };
 
-    const API_URL = "https://medquest-api.olisamontfortevaristus.workers.dev/api/questions/generate";
+    const API_BASE = "https://medquest-api.olisamontfortevaristus.workers.dev";
+    const API_URL = API_BASE + "/api/questions/generate";
     const STORAGE_KEY = "medquest_frontend_v1";
     let timerId = null;
 
@@ -641,9 +642,11 @@
           signal: controller.signal
         });
         const q = await res.json().catch(() => null);
+        if (res.status === 429) { const err = new Error((q && q.error) || "Daily limit reached. Please come back tomorrow."); err.keep = true; throw err; }
         if (!res.ok || !q || !q.text || !Array.isArray(q.options)) throw new Error((q && q.error) || "Server error");
         return q;
       } catch (e) {
+        if (e.keep) throw e;
         throw new Error(e.name === "AbortError" ? "The server took too long to reply." : "Couldn't load a question. Check your internet connection and try again.");
       } finally {
         clearTimeout(timeout);
@@ -1065,6 +1068,7 @@
                 <div class="glass-card p-8 rounded-[32px] inner-glow border-brand-500/20 space-y-3">
                   <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-400">Clinical Rationale</p>
                   <p class="text-slate-300 leading-relaxed text-base md:text-lg font-medium">${esc(currentQ.explanation)}</p>
+                  ${renderReport(q)}
                 </div>
               ` : ""}
             </div>
@@ -1084,6 +1088,28 @@
           </div>
         </div>
       `;
+    }
+
+    function renderReport(q) {
+      const st = (q.reports || {})[q.currentIndex];
+      if (st === "sent") return `<p class="text-emerald-400 text-sm pt-2">Thank you. This question has been reported for review.</p>`;
+      if (st !== "open" && st !== "error") return `<button id="report-open" class="mt-2 text-xs font-bold uppercase tracking-widest text-slate-500 hover:text-rose-400">&#9873; Report this question</button>`;
+      return `
+        <div class="pt-3 space-y-3 border-t border-slate-800 mt-3">
+          <label class="block text-xs font-bold uppercase tracking-widest text-slate-500" for="report-reason">What is wrong?</label>
+          <select id="report-reason" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-200 text-base">
+            <option>Wrong answer key</option>
+            <option>Factual error in the question or explanation</option>
+            <option>Question is unclear or has two correct answers</option>
+            <option>Other</option>
+          </select>
+          <textarea id="report-note" rows="3" maxlength="600" placeholder="Optional: explain briefly" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-200 text-base"></textarea>
+          ${st === "error" ? `<p class="text-rose-400 text-sm">Couldn't send the report. Please try again.</p>` : ""}
+          <div class="flex gap-3">
+            <button id="report-send" class="px-6 py-3 bg-rose-500 text-white rounded-xl font-bold text-xs uppercase tracking-widest">Send report</button>
+            <button id="report-close" class="px-6 py-3 bg-slate-800 text-slate-300 rounded-xl font-bold text-xs uppercase tracking-widest">Cancel</button>
+          </div>
+        </div>`;
     }
 
     function renderStats() {
@@ -1212,6 +1238,29 @@
           render();
         };
       });
+
+      const repOpen = document.getElementById("report-open");
+      if (repOpen) repOpen.onclick = () => { const q = state.quiz; q.reports = q.reports || {}; q.reports[q.currentIndex] = "open"; render(); };
+      const repClose = document.getElementById("report-close");
+      if (repClose) repClose.onclick = () => { const q = state.quiz; delete q.reports[q.currentIndex]; render(); };
+      const repSend = document.getElementById("report-send");
+      if (repSend) repSend.onclick = async () => {
+        const q = state.quiz; const idx = q.currentIndex; const cq = q.questions[idx];
+        const reason = document.getElementById("report-reason").value;
+        const note = document.getElementById("report-note").value;
+        repSend.disabled = true; repSend.textContent = "Sending…";
+        try {
+          const res = await fetch(API_BASE + "/api/report", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ reason, note, question: cq })
+          });
+          if (!res.ok) throw new Error("failed");
+          q.reports[idx] = "sent";
+        } catch {
+          q.reports[idx] = "error";
+        }
+        if (state.quiz === q) render();
+      };
 
       const retryBtn = document.getElementById("quiz-retry");
       if (retryBtn) retryBtn.onclick = startQuiz;

@@ -6,6 +6,9 @@
   <title>MedQuest MCQ Prep</title>
   <meta name="theme-color" content="#020617" />
   <meta name="description" content="Next-Gen Medical MCQ Training & Clinical Scenarios" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -78,6 +81,7 @@
   </style>
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-200 selection:bg-brand-500/30 relative overflow-x-hidden flex flex-col">
+  <button id="install-btn" class="hidden fixed bottom-5 right-5 z-50 bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm px-5 py-3 rounded-full shadow-lg">⬇ Install MedQuest</button>
   <div class="atmospheric-blur -top-24 -left-24 w-96 h-96 bg-brand-500"></div>
   <div class="atmospheric-blur -bottom-24 -right-24 w-96 h-96 bg-indigo-500"></div>
 
@@ -1330,6 +1334,19 @@
     document.getElementById("nav-stats").onclick = () => { clearQuizTimer(); state.quiz = null; state.view = "stats"; render(); };
 
     render();
+
+    // Installable app: register the service worker and show an Install button when Chrome allows it
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    let installPrompt = null;
+    const installBtn = document.getElementById("install-btn");
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; installBtn.classList.remove("hidden"); });
+    installBtn.onclick = async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null; installBtn.classList.add("hidden");
+    };
+    window.addEventListener("appinstalled", () => installBtn.classList.add("hidden"));
   </script>
 </body>
 </html>
